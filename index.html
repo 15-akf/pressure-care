@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长期卧床患者压疮护理专题</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary: #2c7fb8;
+            --secondary: #7fcdbb;
+            --accent: #edf8b1;
+            --dark: #253237;
+            --light: #f8f9fa;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* 英雄区域样式 */
+        .hero {
+            background: linear-gradient(rgba(44, 127, 184, 0.8), rgba(127, 205, 187, 0.8)), url('https://images.unsplash.com/photo-1584515933487-779824d29309?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #1d5f8a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 主要内容区域样式 */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        /* 可视化数据样式 */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        /* 论文列表样式 */
+        .paper-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .paper-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .paper-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .paper-lang {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .paper-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .paper-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+        
+        .paper-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract {
+            color: #555;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .paper-link {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        
+        .paper-link:hover {
+            background: #1d5f8a;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 2.5rem 0;
+            }
+            
+            .paper-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        /* 选项卡样式 */
+        .tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <<i class="fas fa-hand-holding-medical"></</i>
+                    <h1>压疮护理专题</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#overview" class="active">专题概述</a></li>
+                        <li><a href="#prevention">预防与护理</a></li>
+                        <li><a href="#research">最新成果</a></li>
+                        <li><a href="#global">全球视野</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-btn">
+                    <<i class="fas fa-bars"></</i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <h2>长期卧床患者压疮护理专题</h2>
+            <p>专注于压疮预防、护理与最新研究成果的可视化信息平台，为医护人员和患者家属提供专业指导</p>
+            <a href="#research" class="btn">查看最新研究成果</a>
+        </div>
+    </section>
+    <!-- 专题概述 -->
+    <section id="overview">
+        <div class="container">
+            <h2 class="section-title">专题概述</h2>
+            
+            <div class="stats-container">
+                <div class="stat-card fade-in">
+                    <div class="stat-number">70%</div>
+                    <p>长期卧床患者压疮发生率</p>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">3-5倍</div>
+                    <p>压疮患者住院时间延长</p>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">60%</div>
+                    <p>通过规范护理可预防的压疮</p>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">4期</div>
+                    <p>压疮临床分期</p>
+                </div>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <h3>什么是压疮？</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>压疮（压力性损伤）是由于局部组织长期受压，发生持续缺血、缺氧、营养不良而导致的组织溃烂坏死。</p>
+                        <p>常见于长期卧床、坐轮椅等行动不便的患者，特别是骨骼突出部位。</p>
+                    </div>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <h3>压疮形成机制</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>压疮的形成主要与以下因素有关：</p>
+                        <ul>
+                            <li>压力：垂直作用于皮肤表面的力</li>
+                            <li>摩擦力：皮肤与接触面相对移动产生的力</li>
+                            <li>剪切力：平行于皮肤表面的力</li>
+                            <li>潮湿：汗液、尿液等使皮肤抵抗力下降</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <h3>高风险人群</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>长期卧床患者</li>
+                            <li>脊髓损伤患者</li>
+                            <li>老年患者</li>
+                            <li>营养不良患者</li>
+                            <li>糖尿病患者</li>
+                            <li>肥胖或极度消瘦患者</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 预防与护理 -->
+    <section id="prevention" style="background-color: #f0f7ff;">
+        <div class="container">
+            <h2 class="section-title">预防与护理</h2>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="prevention">预防措施</div>
+                <div class="tab" data-tab="care">护理流程</div>
+                <div class="tab" data-tab="stages">分期处理</div>
+            </div>
+            
+            <div class="tab-content active" id="prevention-content">
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>减压措施</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li>定期翻身：每2小时更换体位</li>
+                                <li>使用减压垫：气垫床、泡沫垫等</li>
+                                <li>保持床铺平整、干燥、无碎屑</li>
+                                <li>避免直接卧于橡胶或塑料布上</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>皮肤护理</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li>每日检查皮肤，特别是骨突部位</li>
+                                <li>保持皮肤清洁干燥</li>
+                                <li>避免使用刺激性清洁剂</li>
+                                <li>使用润肤剂保持皮肤弹性</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>营养支持</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li>保证足够的蛋白质摄入</li>
+                                <li>补充维生素C、锌等微量元素</li>
+                                <li>保持水分平衡</li>
+                                <li>必要时进行营养评估和干预</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="care-content">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>压疮护理流程</h3>
+                        <ol>
+                            <li><strong>评估</strong>：全面评估患者状况，确定压疮风险等级</li>
+                            <li><strong>预防</strong>：根据风险等级采取相应预防措施</li>
+                            <li><strong>检查</strong>：每日检查皮肤状况，记录变化</li>
+                            <li><strong>处理</strong>：发现压疮立即采取适当处理措施</li>
+                            <li><strong>记录</strong>：详细记录压疮情况和护理措施</li>
+                            <li><strong>评价</strong>：定期评价护理效果，调整护理方案</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="stages-content">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>压疮分期及处理原则</h3>
+                        <div class="card-grid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Ⅰ期压疮</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>表现</strong>：皮肤完整，出现压之不褪色的红斑</p>
+                                    <p><strong>处理</strong>：加强预防措施，避免继续受压</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Ⅱ期压疮</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>表现</strong>：部分皮层缺失，表现为浅表开放性溃疡</p>
+                                    <p><strong>处理</strong>：保护创面，预防感染，促进愈合</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Ⅲ期压疮</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>表现</strong>：全层皮肤缺失，可见皮下脂肪</p>
+                                    <p><strong>处理</strong>：清创，控制感染，使用敷料促进愈合</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Ⅳ期压疮</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>表现</strong>：全层组织缺失，伴有骨骼、肌腱或肌肉暴露</p>
+                                    <p><strong>处理</strong>：可能需要外科清创和修复手术</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 最新成果 -->
+    <section id="research">
+        <div class="container">
+            <h2 class="section-title">最新研究成果</h2>
+            
+            <div class="paper-list">
+                <!-- 中文论文 -->
+                <div class="paper-card fade-in">
+                    <div class="paper-header">
+                        <h4>中文论文</h4>
+                        <span class="paper-lang">CN</span>
+                    </div>
+                    <div class="paper-body">
+                        <h5 class="paper-title">新型抑制剂治疗压疮疾病研究获进展</h5>
+                        <div class="paper-meta">科学网 · 2025-06-12</div>
+                        <p class="paper-abstract">报道了新型PDE4抑制剂G1在压疮治疗中的应用前景，该化合物在动物模型中显示出促进伤口愈合、减轻炎症、抑制细菌感染和缓解疼痛的多重功效。</p>
+                        <a href="https://news.sciencenet.cn/htmlnews/2025/6/545703.shtm" class="paper-link" target="_blank">查看全文</a>
+                    </div>
+                </div>
+                
+                <div class="paper-card fade-in">
+                    <div class="paper-header">
+                        <h4>中文论文</h4>
+                        <span class="paper-lang">CN</span>
+                    </div>
+                    <div class="paper-body">
+                        <h5 class="paper-title">压疮管理流程监控表的设计与应用</h5>
+                        <div class="paper-meta">中国知网 · 2009</div>
+                        <p class="paper-abstract">探讨了压疮管理流程监控表的设计及临床应用效果，使用后住院患者难免压疮发生率显著下降，院外带入压疮治愈率明显提高。</p>
+                        <a href="https://www.cnki.com.cn/Article/CJFDTOTAL-DDHS200908070.htm" class="paper-link" target="_blank">查看全文</a>
+                    </div>
+                </div>
+                
+                <div class="paper-card fade-in">
+                    <div class="paper-header">
+                        <h4>中文论文</h4>
+                        <span class="paper-lang">CN</span>
+                    </div>
+                    <div class="paper-body">
+                        <h5 class="paper-title">基于REDCap系统构建压疮多阶段护理和风险评估的交互式可视化信息采集工具</h5>
+                        <div class="paper-meta">西安交通大学 · 2021-09-06</div>
+                        <p class="paper-abstract">介绍了一种交互式可视化信息采集工具，将Braden量表、疼痛程度、疼痛类型、压疮部位等信息进行可视化，实现多阶段压疮风险评估。</p>
+                        <a href="http://sph.xjtu.edu.cn/info/1029/4483.htm" class="paper-link" target="_blank">查看全文</a>
+                    </div>
+                </div>
+                
+                <div class="paper-card fade-in">
+                    <div class="paper-header">
+                        <h4>中文论文</h4>
+                        <span class="paper-lang">CN</span>
+                    </div>
+                    <div class="paper-body">
+                        <h5 class="paper-title">压疮风险管理研究现状</h5>
+                        <div class="paper-meta">中国知网</div>
+                        <p class="paper-abstract">综述了压疮风险管理的意义、现状及方法，提出建立三级压疮监控体系、强化人员培训、利用信息化手段建立风险预警系统等策略。</p>
+                        <a href="https://mall.cnki.net/magazine/Article/DDZT201706005.htm" class="paper-link" target="_blank">查看全文</a>
+                    </div>
+                </div>
+                
+                <!-- 英文论文 -->
+                <div class="paper-card fade-in">
+                    <div class="paper-header">
+                        <h4>英文论文</h4>
+                        <span class="paper-lang">EN</span>
+                    </div>
+                    <div class="paper-body">
+                        <h5 class="paper-title">Beyond Staging: The Role of Pressure Ulcer Site and Multiplicity in Hospital Mortality and Length of Stay</h5>
+                        <div class="paper-meta">Healthcare · 2025-11-05</div>
+                        <p class="paper-abstract">基于超过百万医疗保险患者数据的研究，发现压疮的解剖部位和多重性比传统分期更能预测住院时间和死亡率，对风险评估体系有重要改进意义。</p>
+                        <a href="https://www.mdpi.com/2227-9032/13/21/2815" class="paper-link" target="_blank">查看全文</a>
+                    </div>
+                </div>
+                
+                <div class="paper-card fade-in">
+                    <div class="paper-header">
+                        <h4>英文论文</h4>
+                        <span class="paper-lang">EN</span>
+                    </div>
+                    <div class="paper-body">
+                        <h5 class="paper-title">The incidence and prevalence rates of pressure ulcers in the paediatric population</h5>
+                        <div class="paper-meta">ScienceDirect · 2025-11-01</div>
+                        <p class="paper-abstract">对儿童压疮发生率和患病率的系统评价再评价，揭示了医院获得性压疮、医疗器械相关压疮和气管造口相关压疮在儿科人群中的发生率。</p>
+                        <a href="https://www.sciencedirect.com/science/article/pii/S0965206X2500110X" class="paper-link" target="_blank">查看全文</a>
+                    </div>
+                </div>
+                
+                <div class="paper-card fade-in">
+                    <div class="paper-header">
+                        <h4>英文论文</h4>
+                        <span class="paper-lang">EN</span>
+                    </div>
+                    <div class="paper-body">
+                        <h5 class="paper-title">Reactive air surfaces for preventing pressure ulcers</h5>
+                        <div class="paper-meta">Cochrane · 2021 (2025更新)</div>
+                        <p class="paper-abstract">系统评价了反应性充气气垫对压疮的预防效果，发现与泡沫橡胶垫相比，能降低压疮发生风险，为减压设备选择提供了证据支持。</p>
+                        <a href="https://www.cochrane.org/zh-hans/evidence/CD013622_do-beds-mattresses-and-mattress-toppers-air-filled-surfaces-apply-constant-pressure-skin-prevent" class="paper-link" target="_blank">查看全文</a>
+                    </div>
+                </div>
+                
+                <div class="paper-card fade-in">
+                    <div class="paper-header">
+                        <h4>英文论文</h4>
+                        <span class="paper-lang">EN</span>
+                    </div>
+                    <div class="paper-body">
+                        <h5 class="paper-title">防压疮智能减压控制床</h5>
+                        <div class="paper-meta">吉林大学/教育部 · 2025-05-16</div>
+                        <p class="paper-abstract">介绍了一款获得国家专利的智能减压控制床，通过气囊组和压力传感器智能识别局部组织受压情况，自动调整气囊压力，实现精准减压。</p>
+                        <a href="https://heec.cahe.edu.cn/school/science-project/32777.html" class="paper-link" target="_blank">查看全文</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 全球视野 -->
+    <section id="global" style="background-color: #f0f7ff;">
+        <div class="container">
+            <h2 class="section-title">全球视野</h2>
+            
+            <div class="card-grid">
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <h3>全球压疮流行病学</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>根据世界卫生组织数据：</p>
+                        <ul>
+                            <li>全球医院获得性压疮发生率为3-10%</li>
+                            <li>重症监护病房患者压疮发生率高达30%</li>
+                            <li>养老院居民压疮患病率为8-25%</li>
+                            <li>压疮治疗成本是预防成本的2-3倍</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <h3>国际护理实践指南</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>主要国际指南推荐：</p>
+                        <ul>
+                            <li>定期进行压疮风险评估</li>
+                            <li>制定个体化预防计划</li>
+                            <li>使用减压支撑面</li>
+                            <li>保持皮肤清洁和适当湿润</li>
+                            <li>提供足够的营养和水分</li>
+                            <li>对医护人员进行持续教育</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <h3>不同地区防控策略</h3>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>北美</strong>：强调多学科团队合作，采用标准化评估工具</p>
+                        <p><strong>欧洲</strong>：注重预防，将压疮发生率作为医疗质量指标</p>
+                        <p><strong>亚洲</strong>：结合传统护理方法与现代技术，发展特色护理模式</p>
+                        <p><strong>澳洲</strong>：原住民社区压疮防治项目取得显著成效</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-container fade-in">
+                <h3>全球压疮防治研究趋势</h3>
+                <p>近年来，全球压疮研究呈现以下趋势：</p>
+                <ul>
+                    <li>从治疗向预防转变，预防性研究占比增加</li>
+                    <li>技术介入研究增多，智能监测设备成为热点</li>
+                    <li>多学科合作研究模式日益普遍</li>
+                    <li>患者及家属参与式护理研究受到重视</li>
+                    <li>基于证据的实践指南不断完善和更新</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>长期卧床患者压疮护理专题网站，致力于提供最新、最专业的压疮护理知识和研究成果。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#overview">专题概述</a></li>
+                        <li><a href="#prevention">预防与护理</a></li>
+                        <li><a href="#research">最新成果</a></li>
+                        <li><a href="#global">全球视野</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><<i class="fas fa-envelope"></</i> contact@pressureulcer-care.org</li>
+                        <li><<i class="fas fa-phone"></</i> +86 123 4567 8900</li>
+                        <li><<i class="fas fa-map-marker-alt"></</i> 北京市海淀区医疗路123号</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 长期卧床患者压疮护理专题网站 版权所有</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // 导航菜单激活状态
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('section');
+            
+            // 滚动时更新激活状态
+            window.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // 移动菜单切换
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('nav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.classList.toggle('show');
+            });
+            
+            // 选项卡功能
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有活动状态
+                    tabs.forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // 添加当前活动状态
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab') + '-content';
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // 滚动动画
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const fadeInOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const fadeInObserver = new IntersectionObserver(function(entries, fadeInObserver) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('appear');
+                    fadeInObserver.unobserve(entry.target);
+                });
+            }, fadeInOptions);
+            
+            fadeElements.forEach(element => {
+                fadeInObserver.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
